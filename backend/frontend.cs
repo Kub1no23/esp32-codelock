@@ -85,7 +85,7 @@ public class Frontend
 
         try
         {
-            var methodInvocation = new CloudToDeviceMethod($"{SignalType.DeviceStatus}")
+            var methodInvocation = new CloudToDeviceMethod($"{SignalType.DeviceStatus:D}")
             {
                 ResponseTimeout = TimeSpan.FromSeconds(15) //timeout till abort
             };
@@ -143,7 +143,7 @@ public class Frontend
 
         try
         {
-            var methodInvocation = new CloudToDeviceMethod($"{payload.signalType}") { ResponseTimeout = TimeSpan.FromSeconds(15) };
+            var methodInvocation = new CloudToDeviceMethod($"{payload.signalType:D}") { ResponseTimeout = TimeSpan.FromSeconds(15) };
             methodInvocation.SetPayloadJson(payloadString);
 
             var response = await _iotHubServiceClient.InvokeDeviceMethodAsync(devId, methodInvocation);
