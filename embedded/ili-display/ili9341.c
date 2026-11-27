@@ -1,4 +1,4 @@
-#include "ili9341.h"
+#include "display.h"
 
 #define GPIO_LEVEL_LOW ((uint32_t)0)
 #define GPIO_LEVEL_HIGH ((uint32_t)1)

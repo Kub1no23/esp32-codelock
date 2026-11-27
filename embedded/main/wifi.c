@@ -16,20 +16,16 @@ static EventGroupHandle_t s_wifi_event_group;
 static int s_retry_num = 0;
 
 static void event_handler(
-    void *handler_args,          // Libovolný uživatelský ukazatel na data (nepoužíváme, předáme NULL)
-    esp_event_base_t event_base, // Základna události: odkud zpráva jde (WIFI_EVENT nebo IP_EVENT)
-    int32_t event_id,            // Konkrétní typ události (číslo/enum dané akce)
-    void *event_data             // Data k události (např. struktura s přidělenou IP adresou)
-)
+    void *handler_args,
+    esp_event_base_t event_base,
+    int32_t event_id,
+    void *event_data)
 {
-    // STATE 1: Wi-Fi radio successfully started, we can now attempt to connect to the AP
     if (event_base == WIFI_EVENT && event_id == WIFI_EVENT_STA_START)
     {
         ESP_LOGI(TAG, "Wi-Fi radio on, initiating connection...");
         esp_wifi_connect();
     }
-
-    // STATE 2: Connection was lost (e.g., wrong password or signal outage)
     else if (event_base == WIFI_EVENT && event_id == WIFI_EVENT_STA_DISCONNECTED)
     {
         if (s_retry_num < CONFIG_ESP_WIFI_MAX_RETRIES)
@@ -44,8 +40,6 @@ static void event_handler(
             xEventGroupSetBits(s_wifi_event_group, WIFI_FAIL_BIT);
         }
     }
-
-    // STATE 3: Router has assigned an IP address to our device
     else if (event_base == IP_EVENT && event_id == IP_EVENT_STA_GOT_IP)
     {
         ip_event_got_ip_t *event = (ip_event_got_ip_t *)event_data;
@@ -57,7 +51,7 @@ static void event_handler(
     }
 }
 
-esp_err_t wifi_init_sta(void)
+esp_err_t wifi_init_start(void)
 {
     // sync object
     s_wifi_event_group = xEventGroupCreate();
@@ -94,9 +88,13 @@ esp_err_t wifi_init_sta(void)
     ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_STA, &wifi_config));
 
     ESP_ERROR_CHECK(esp_wifi_start());
-    ESP_LOGI(TAG, "Wi-Fi radio start callback called. Process descheduled (sleep)");
+    ESP_LOGI(TAG, "Wi-Fi radio start function called. Process descheduled.");
 
-    // async: waiting for conn or failure
+    return ESP_OK;
+}
+
+esp_err_t wifi_wait_connected(void)
+{
     EventBits_t bits = xEventGroupWaitBits(
         s_wifi_event_group,
         WIFI_CONNECTED_BIT | WIFI_FAIL_BIT,

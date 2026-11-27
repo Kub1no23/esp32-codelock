@@ -6,7 +6,7 @@
 #include "nvs_flash.h"
 #include "wifi.h"
 #include "esp_log.h"
-#include "ili9341.h"
+#include "display.h"
 #include "keypad.h"
 #include "touch.h"
 #include "mqtt.h"
@@ -24,23 +24,9 @@ void app_main(void)
         ret = nvs_flash_init();
     }
     ESP_ERROR_CHECK(ret);
-
     ESP_LOGI(TAG, "NVS initialized.");
 
-    // async
-    esp_err_t wifi_status = wifi_init_sta();
-
-    if (wifi_status == ESP_OK)
-    {
-        ESP_LOGI(TAG, "Wi-Fi initialized successfully.");
-    }
-    else
-    {
-        ESP_LOGE(TAG, "Wi-Fi initialization failed.");
-        return;
-    }
-
-    ESP_LOGI(TAG, "System is running online...");
+    ESP_ERROR_CHECK(wifi_init_start());
 
     // display
     spi_bus_config_t buscfg = {
@@ -49,7 +35,7 @@ void app_main(void)
         .sclk_io_num = GPIO_NUM_14,
         .quadwp_io_num = -1,
         .quadhd_io_num = -1,
-        .max_transfer_sz = 320 * 240 * 2 + 8, // Dostatek místa i pro celoobrazovkový buffer
+        .max_transfer_sz = 320 * 240 * 2 + 8,
     };
     ESP_ERROR_CHECK(spi_bus_initialize(SPI2_HOST, &buscfg, SPI_DMA_CH_AUTO));
 
@@ -75,10 +61,12 @@ void app_main(void)
     if (display_mutex == NULL)
     {
         ESP_LOGE(TAG, "Failed to create display mutex");
+        abort();
     }
     ili9341_t display_handle = {
         .pin_dc = GPIO_NUM_2,
         .pin_rst = GPIO_NUM_4,
+        .pin_irq = GPIO_NUM_18,
         .spi = spi,
         .touch_spi = touch_spi,
         .spi_lock = display_mutex,
@@ -94,7 +82,7 @@ void app_main(void)
     ESP_ERROR_CHECK(gpio_config(&io_conf));
 
     gpio_config_t irq_conf = {
-        .pin_bit_mask = (1ULL << PIN_NUM_TOUCH_IRQ),
+        .pin_bit_mask = (1ULL << GPIO_NUM_18),
         .mode = GPIO_MODE_INPUT,
         .pull_up_en = GPIO_PULLUP_ENABLE,
         .pull_down_en = GPIO_PULLDOWN_DISABLE,
@@ -109,11 +97,12 @@ void app_main(void)
     ili9341_fill_screen(&display_handle, 0x0000);
     keypad_draw_all(&display_handle);
 
+    ESP_ERROR_CHECK(wifi_wait_connected());
     mqtt_app_start(&display_handle);
 
     while (1)
     {
         vTaskDelay(pdMS_TO_TICKS(1000));
-        mqtt_check_timeout();
+        mqtt_check_timeout(&display_handle);
     }
 }

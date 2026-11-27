@@ -1,9 +1,7 @@
 #ifndef KEYPAD_H
 #define KEYPAD_H
 
-#include "ili9341.h"
-#include "esp_err.h"
-#include "esp_log.h"
+#include "display.h"
 
 #define KEYPAD_START_X 11
 #define KEYPAD_START_Y 67
@@ -21,6 +19,7 @@
 #define TEXT_COLOR 0xFFFF
 #define CHAR_SPACING 5
 
+void keypad_reset_input(void);
 void keypad_draw_all(ili9341_t *dev);
 void keypad_draw_button(ili9341_t *dev, uint16_t x, uint16_t y, char label, uint16_t bg_color, uint16_t fg_color);
 void ili9341_draw_char(ili9341_t *dev, uint16_t x, uint16_t y, char c, uint16_t fg_color, uint8_t scale);

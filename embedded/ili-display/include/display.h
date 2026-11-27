@@ -4,11 +4,11 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
-#include "driver/gpio.h"       // Pro ovládání pinů (DC, RST, CS...)
-#include "driver/spi_master.h" // Pro hardwarové SPI transakce
-#include "esp_err.h"           // Typ esp_err_t a chybové návratové kódy
-#include "esp_log.h"           // Logování (ESP_LOGI, ESP_LOGE)
-#include "freertos/FreeRTOS.h" // Časování a delaye
+#include "driver/gpio.h"
+#include "driver/spi_master.h"
+#include "esp_err.h"
+#include "esp_log.h"
+#include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 
 #define ILI9341_CMD_SWRESET 0x01
@@ -36,6 +36,9 @@
 #define ILI9341_MADCTL_BGR 3U
 #define ILI9341_MADCTL_MH 2U
 
+#define XPT2046_CMD_READ_X 0x90
+#define XPT2046_CMD_READ_Y 0xD0
+
 typedef enum
 {
     ILI9341_ROTATION_PORTRAIT,
@@ -53,6 +56,7 @@ typedef struct
     gpio_num_t pin_dc;
     gpio_num_t pin_rst;
     gpio_num_t pin_bckl;
+    gpio_num_t pin_irq;
     spi_device_handle_t spi;
     spi_device_handle_t touch_spi;
     SemaphoreHandle_t spi_lock;
@@ -90,6 +94,7 @@ static const ili9341_init_t init_conf[] = {
     {ILI9341_CMD_SLPOUT, NULL, 0, 120},
     {ILI9341_CMD_DISPON, NULL, 0, 20}};
 
+// ili
 void ili9341_reset(gpio_num_t pin_rst);
 void ili9341_write_cmd(ili9341_t *dev, uint8_t cmd);
 void ili9341_write_data(ili9341_t *dev, const uint8_t *data, size_t len);
@@ -99,5 +104,8 @@ void ili9341_set_addr_window(ili9341_t *dev, uint16_t x0, uint16_t y0, uint16_t 
 void ili9341_fill_area(ili9341_t *dev, uint16_t x0, uint16_t y0, uint16_t width, uint16_t height, uint16_t color);
 void ili9341_fill_screen(ili9341_t *dev, uint16_t color);
 void ili9341_draw_pixel(ili9341_t *dev, uint16_t x, uint16_t y, uint16_t color);
+
+// xpt touch controller methods
+bool xpt2046_touch_read_raw(ili9341_t *dev, uint16_t *out_raw_x, uint16_t *out_raw_y);
 
 #endif

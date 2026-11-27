@@ -1,6 +1,6 @@
 #include <stdint.h>
 #include "keypad.h"
-#include "ili9341.h"
+#include "display.h"
 #include "font_8x16.h"
 #include "font_8x16.h"
 #include "mqtt.h"
@@ -15,6 +15,11 @@ static const char *one_time = "111111";
 static uint8_t blink_state = 1;
 static char input_buffer[7] = {0};
 static char loading_chars[4] = {'\0'};
+
+void keypad_reset_input(void)
+{
+    input_buffer[0] = '\0';
+}
 
 void keypad_draw_all(ili9341_t *dev)
 {
@@ -32,11 +37,11 @@ void keypad_draw_all(ili9341_t *dev)
             uint16_t bg_color = 0x0000;
             if (c == 'X')
             {
-                bg_color = 0xF800; // red
+                bg_color = 0xC985; // red
             }
             else if (c == 'V')
             {
-                bg_color = 0x07E0; // green
+                bg_color = 0x3626; // green
             }
 
             keypad_draw_button(dev, x, y, c, bg_color, 0xFFFF);
@@ -117,6 +122,7 @@ char keypad_get_char(uint16_t touch_x, uint16_t touch_y)
     return keypad_chars[row][col];
 }
 
+// starts at the start of the idx, not end
 void input_field_draw(ili9341_t *dev, uint16_t start_idx, char *optional_buffer)
 {
 
@@ -174,11 +180,11 @@ void input_field_draw_status(ili9341_t *dev, char status)
 
     if (status == 'v' || status == 'V')
     {
-        ili9341_draw_char(dev, icon_x, icon_y, 'V', 0x07E0, icon_scale);
+        ili9341_draw_char(dev, icon_x, icon_y, 'V', 0xFFFF, icon_scale);
     }
     else if (status == 'x' || status == 'X')
     {
-        ili9341_draw_char(dev, icon_x, icon_y, 'X', 0xF800, icon_scale);
+        ili9341_draw_char(dev, icon_x, icon_y, 'X', 0xFFFF, icon_scale);
     }
 }
 
@@ -219,7 +225,7 @@ void keypad_waiting_animation(ili9341_t *dev)
             loading_chars[len] = '\0';
         }
 
-        input_field_draw(dev, len >= 2 ? len - 2 : 0, loading_chars);
+        input_field_draw(dev, len >= 1 ? len - 1 : 0, loading_chars);
         xSemaphoreGive(dev->spi_lock);
     }
 }
@@ -263,7 +269,7 @@ void keypad_control_logic(ili9341_t *dev, uint16_t touch_x, uint16_t touch_y)
                 {
                     if (xSemaphoreTake(dev->spi_lock, portMAX_DELAY) == pdTRUE)
                     {
-                        input_field_draw_status(dev, 'v');
+                        input_field_draw_status(dev, 'V');
                         xSemaphoreGive(dev->spi_lock);
                     }
 

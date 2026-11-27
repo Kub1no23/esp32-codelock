@@ -29,39 +29,34 @@ lock_state_t get_lock_state(void)
     return current_state;
 }
 
-void reset_lock_state(void)
-{
-    current_state = STATE_IDLE;
-}
-
 static void reset_callback(void *arg)
 {
     ili9341_t *dev = (ili9341_t *)arg;
 
-    reset_lock_state();
-
+    keypad_reset_input();
     if (xSemaphoreTake(dev->spi_lock, portMAX_DELAY) == pdTRUE)
     {
         input_field_draw(dev, 0, NULL);
         xSemaphoreGive(dev->spi_lock);
     }
 
+    current_state = STATE_IDLE;
     ESP_LOGI(TAG, "State reset");
 }
 
-static void execute_direct_method(ili9341_t *dev, esp_mqtt_client_handle_t client, const char *method_name, const char *rid)
+static void execute_direct_method(ili9341_t *dev, esp_mqtt_client_handle_t client, const u_int8_t method_code, const char *rid)
 {
     int status_code = 404;
     const char *response_payload = "{}";
     bool reboot = false;
 
-    if (strcmp(method_name, "get_status") == 0)
+    if (method_code == dev_status)
     {
         ESP_LOGI(TAG, "Executing 'get_status'...");
         response_payload = "{\"device_state\": \"online\"}";
         status_code = 200;
     }
-    else if (strcmp(method_name, "open_lock") == 0)
+    else if (method_code == lock_open)
     {
         ESP_LOGI(TAG, "Executing 'open_lock'...");
 
@@ -77,7 +72,7 @@ static void execute_direct_method(ili9341_t *dev, esp_mqtt_client_handle_t clien
         response_payload = "{\"success\":true}";
         status_code = 200;
     }
-    else if (strcmp(method_name, "reboot_device") == 0)
+    else if (method_code == dev_reboot)
     {
         ESP_LOGW(TAG, "Executing 'reboot_device'...");
         reboot = true;
@@ -87,8 +82,8 @@ static void execute_direct_method(ili9341_t *dev, esp_mqtt_client_handle_t clien
     }
     else
     {
-        ESP_LOGE(TAG, "Unknown method: %s", method_name);
-        response_payload = "{\"success\":false,\"error\":\"method not found\"}";
+        ESP_LOGE(TAG, "Unknown method code: %d", method_code);
+        response_payload = "{\"success\":false,\"error\":\"method code not matched\"}";
     }
 
     char response_topic[128];
@@ -175,6 +170,8 @@ static void mqtt_event_handler(void *handler_args, esp_event_base_t base, int32_
 
         if (strncmp(event->topic, "devices/" CONFIG_AZURE_DEVICE_ID "/messages/devicebound/", 44) == 0)
         {
+            ESP_LOGI(TAG, "Received code verification call from cloud");
+
             if (current_state == STATE_WAITING_FOR_CLOUD)
             {
                 process_cloud_message(dev, event->data, event->data_len);
@@ -186,7 +183,7 @@ static void mqtt_event_handler(void *handler_args, esp_event_base_t base, int32_
         }
         else if (strncmp(event->topic, "$iothub/methods/POST/", 21) == 0)
         {
-            ESP_LOGI(TAG, "Received direct method call from cloud. Topic len: %d, Data len: %d", event->topic_len, event->data_len);
+            ESP_LOGI(TAG, "Received direct method call from cloud");
 
             char safe_topic[128];
             if (event->topic_len >= sizeof(safe_topic))
@@ -197,18 +194,18 @@ static void mqtt_event_handler(void *handler_args, esp_event_base_t base, int32_
             memcpy(safe_topic, event->topic, event->topic_len);
             safe_topic[event->topic_len] = '\0';
 
-            char method_name[32] = {0};
+            int tmp_code = 0;
             char rid[16] = {0};
-
-            if (sscanf(safe_topic + 21, "%31[^/]/?$rid=%15s", method_name, rid) == 2)
+            if (sscanf(safe_topic + 21, "%2d/?$rid=%15s", &tmp_code, rid) == 2)
             {
-                ESP_LOGI(TAG, "Method: %s, RID: %s", method_name, rid);
+                uint8_t method_code = (uint8_t)tmp_code;
+                ESP_LOGI(TAG, "Method code: %d, RID: %s", method_code, rid);
 
-                execute_direct_method(dev, event->client, method_name, rid);
+                execute_direct_method(dev, event->client, method_code, rid);
             }
             else
             {
-                ESP_LOGE(TAG, "Failed to parse method name or RID from topic");
+                ESP_LOGE(TAG, "Failed to parse method code or RID from topic");
             }
         }
 
@@ -240,6 +237,7 @@ void mqtt_app_start(ili9341_t *dev)
         if (err != ESP_OK)
         {
             ESP_LOGE(TAG, "Failed to create reset timer");
+            abort();
         }
     }
 
@@ -257,6 +255,7 @@ void mqtt_app_start(ili9341_t *dev)
     if (err != ESP_OK)
     {
         ESP_LOGE(TAG, "Failed to start MQTT client");
+        abort();
     }
 }
 
@@ -276,7 +275,7 @@ void send_pin_to_cloud(const char *pin)
     time_pin_sent_us = esp_timer_get_time();
 }
 
-void mqtt_check_timeout(void)
+void mqtt_check_timeout(ili9341_t *dev)
 {
     if (current_state == STATE_WAITING_FOR_CLOUD)
     {
@@ -285,9 +284,15 @@ void mqtt_check_timeout(void)
         if ((current_time_us - time_pin_sent_us) > 10000000) // 10 sec
         {
             ESP_LOGE(TAG, "TIMEOUT: Cloud did not respond within 10 seconds");
+            current_state = STATE_REJECTED;
 
-            // Zde můžeš fyzicky pípnout bzučákem nebo vypsat chybu na displej
-            current_state = STATE_IDLE;
+            if (xSemaphoreTake(dev->spi_lock, portMAX_DELAY) == pdTRUE)
+            {
+                input_field_draw_status(dev, 'X');
+                xSemaphoreGive(dev->spi_lock);
+            }
+
+            esp_timer_start_once(reset_timer, 3000000);
         }
     }
 }
