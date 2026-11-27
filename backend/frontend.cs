@@ -85,7 +85,7 @@ public class Frontend
 
         try
         {
-            var methodInvocation = new CloudToDeviceMethod("get_status")
+            var methodInvocation = new CloudToDeviceMethod($"{SignalType.DeviceStatus}")
             {
                 ResponseTimeout = TimeSpan.FromSeconds(15) //timeout till abort
             };
@@ -124,18 +124,14 @@ public class Frontend
             return new BadRequestObjectResult("Missing parameter 'signalType' in request body");
         }
 
-        string methodName = "";
         string payloadString = "{}";
-
         switch (payload.signalType)
         {
-            case SignalType.Open:
-                methodName = "open_lock";
+            case SignalType.LockOpen:
                 payloadString = JsonSerializer.Serialize(new { timeout_ms = 5000 });
                 break;
 
-            case SignalType.Restart:
-                methodName = "reboot_device";
+            case SignalType.DeviceRestart:
                 payloadString = JsonSerializer.Serialize(new { reason = "remote restart" });
                 break;
 
@@ -147,7 +143,7 @@ public class Frontend
 
         try
         {
-            var methodInvocation = new CloudToDeviceMethod(methodName) { ResponseTimeout = TimeSpan.FromSeconds(15) };
+            var methodInvocation = new CloudToDeviceMethod($"{payload.signalType}") { ResponseTimeout = TimeSpan.FromSeconds(15) };
             methodInvocation.SetPayloadJson(payloadString);
 
             var response = await _iotHubServiceClient.InvokeDeviceMethodAsync(devId, methodInvocation);

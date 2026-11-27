@@ -8,8 +8,9 @@ namespace Backend.Utils
     {
         public enum SignalType
         {
-            Open,
-            Restart
+            DeviceStatus = 0,
+            DeviceRestart = 2,
+            LockOpen = 1,
         }
 
         //DTO
