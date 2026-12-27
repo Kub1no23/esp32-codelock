@@ -1,0 +1,94 @@
+<svg width="1100" height="700" viewBox="0 0 1100 700" version="1.1" xmlns="http://www.w3.org/2000/svg">
+  <rect width="100%" height="100%" fill="white"/>
+	<ellipse stroke="black" stroke-width="1" fill="none" cx="287.5" cy="281.5" rx="30" ry="30"/>
+	<text x="275.5" y="287.5" font-family="Times New Roman" font-size="20">N0</text>
+	<ellipse stroke="black" stroke-width="1" fill="none" cx="498.5" cy="281.5" rx="30" ry="30"/>
+	<text x="486.5" y="287.5" font-family="Times New Roman" font-size="20">N1</text>
+	<ellipse stroke="black" stroke-width="1" fill="none" cx="709.5" cy="281.5" rx="30" ry="30"/>
+	<text x="697.5" y="287.5" font-family="Times New Roman" font-size="20">N2</text>
+	<ellipse stroke="black" stroke-width="1" fill="none" cx="918.5" cy="281.5" rx="30" ry="30"/>
+	<text x="906.5" y="287.5" font-family="Times New Roman" font-size="20">N3</text>
+	<ellipse stroke="black" stroke-width="1" fill="none" cx="918.5" cy="550.5" rx="30" ry="30"/>
+	<text x="906.5" y="556.5" font-family="Times New Roman" font-size="20">N4</text>
+	<ellipse stroke="black" stroke-width="1" fill="none" cx="709.5" cy="550.5" rx="30" ry="30"/>
+	<text x="697.5" y="556.5" font-family="Times New Roman" font-size="20">N5</text>
+	<ellipse stroke="black" stroke-width="1" fill="none" cx="489.5" cy="550.5" rx="30" ry="30"/>
+	<text x="477.5" y="556.5" font-family="Times New Roman" font-size="20">N6</text>
+	<ellipse stroke="black" stroke-width="1" fill="none" cx="287.5" cy="550.5" rx="30" ry="30"/>
+	<text x="276.5" y="556.5" font-family="Times New Roman" font-size="20">S7</text>
+	<path stroke="black" stroke-width="1" fill="none" d="M 470.081,291.067 A 286.531,286.531 0 0 1 315.919,291.067"/>
+	<polygon fill="black" stroke-width="1" points="470.081,291.067 461.031,288.403 463.721,298.035"/>
+	<text x="347.5" y="322.5" font-family="Times New Roman" font-size="20">[0-9] / save</text>
+	<path stroke="black" stroke-width="1" fill="none" d="M 316.72,274.733 A 403.109,403.109 0 0 1 469.28,274.733"/>
+	<polygon fill="black" stroke-width="1" points="316.72,274.733 325.521,278.129 323.629,268.309"/>
+	<text x="365.5" y="258.5" font-family="Times New Roman" font-size="20">X / del</text>
+	<path stroke="black" stroke-width="1" fill="none" d="M 681.777,292.913 A 241.195,241.195 0 0 1 526.223,292.913"/>
+	<polygon fill="black" stroke-width="1" points="681.777,292.913 672.592,290.76 675.816,300.225"/>
+	<text x="558.5" y="326.5" font-family="Times New Roman" font-size="20">[0-9] / save</text>
+	<path stroke="black" stroke-width="1" fill="none" d="M 890.418,292.008 A 258.559,258.559 0 0 1 737.582,292.008"/>
+	<polygon fill="black" stroke-width="1" points="890.418,292.008 881.298,289.595 884.253,299.149"/>
+	<text x="768.5" y="324.5" font-family="Times New Roman" font-size="20">[0-9] / save</text>
+	<path stroke="black" stroke-width="1" fill="none" d="M 913.062,521 A 660.788,660.788 0 0 1 913.062,311"/>
+	<polygon fill="black" stroke-width="1" points="913.062,521 916.728,512.307 906.855,513.896"/>
+	<text x="808.5" y="422.5" font-family="Times New Roman" font-size="20">[0-9] / save</text>
+	<path stroke="black" stroke-width="1" fill="none" d="M 927.515,310.106 A 400.197,400.197 0 0 1 927.515,521.894"/>
+	<polygon fill="black" stroke-width="1" points="927.515,310.106 924.81,319.144 934.453,316.498"/>
+	<text x="946.5" y="421.5" font-family="Times New Roman" font-size="20">X / del</text>
+	<path stroke="black" stroke-width="1" fill="none" d="M 737.912,540.914 A 282.836,282.836 0 0 1 890.088,540.914"/>
+	<polygon fill="black" stroke-width="1" points="737.912,540.914 746.962,543.577 744.272,533.946"/>
+	<text x="768.5" y="521.5" font-family="Times New Roman" font-size="20">[0-9] / save</text>
+	<path stroke="black" stroke-width="1" fill="none" d="M 889.956,559.69 A 294.789,294.789 0 0 1 738.044,559.69"/>
+	<polygon fill="black" stroke-width="1" points="889.956,559.69 880.938,556.92 883.514,566.583"/>
+	<text x="786.5" y="590.5" font-family="Times New Roman" font-size="20">X / del</text>
+	<path stroke="black" stroke-width="1" fill="none" d="M 518.557,543.067 A 385.509,385.509 0 0 1 680.443,543.067"/>
+	<polygon fill="black" stroke-width="1" points="518.557,543.067 527.428,546.276 525.329,536.498"/>
+	<text x="553.5" y="525.5" font-family="Times New Roman" font-size="20">[0-9] / save</text>
+	<path stroke="black" stroke-width="1" fill="none" d="M 527.715,274.712 A 401.899,401.899 0 0 1 680.285,274.712"/>
+	<polygon fill="black" stroke-width="1" points="527.715,274.712 536.518,278.103 534.62,268.285"/>
+	<text x="576.5" y="258.5" font-family="Times New Roman" font-size="20">X / del</text>
+	<path stroke="black" stroke-width="1" fill="none" d="M 738.709,274.69 A 396.191,396.191 0 0 1 889.291,274.69"/>
+	<polygon fill="black" stroke-width="1" points="738.709,274.69 747.514,278.078 745.613,268.261"/>
+	<text x="786.5" y="258.5" font-family="Times New Roman" font-size="20">X / del</text>
+	<path stroke="black" stroke-width="1" fill="none" d="M 681.081,560.071 A 300.497,300.497 0 0 1 517.919,560.071"/>
+	<polygon fill="black" stroke-width="1" points="681.081,560.071 672.024,557.431 674.739,567.055"/>
+	<text x="572.5" y="592.5" font-family="Times New Roman" font-size="20">X / del</text>
+	<polygon stroke="black" stroke-width="1" points="459.5,550.5 317.5,550.5"/>
+	<polygon fill="black" stroke-width="1" points="317.5,550.5 325.5,555.5 325.5,545.5"/>
+	<text x="340.5" y="541.5" font-family="Times New Roman" font-size="20">V / evaluate</text>
+	<path stroke="black" stroke-width="1" fill="none" d="M 312.838,566.342 A 22.5,22.5 0 1 1 290.338,580.248"/>
+	<text x="327.5" y="628.5" font-family="Times New Roman" font-size="20">X / ignore</text>
+	<polygon fill="black" stroke-width="1" points="290.338,580.248 284.755,587.852 294.727,588.599"/>
+	<path stroke="black" stroke-width="1" fill="none" d="M 275.775,577.987 A 22.5,22.5 0 1 1 258.551,557.913"/>
+	<text x="149.5" y="614.5" font-family="Times New Roman" font-size="20">V / ignore</text>
+	<polygon fill="black" stroke-width="1" points="258.551,557.913 250.174,553.575 250.981,563.543"/>
+	<path stroke="black" stroke-width="1" fill="none" d="M 258,545.731 A 22.5,22.5 0 1 1 273.341,524.184"/>
+	<text x="119.5" y="503.5" font-family="Times New Roman" font-size="20">[0-9] / ignore</text>
+	<polygon fill="black" stroke-width="1" points="273.341,524.184 275.537,515.009 266.056,518.19"/>
+	<polygon stroke="black" stroke-width="1" points="287.5,520.5 287.5,311.5"/>
+	<polygon fill="black" stroke-width="1" points="287.5,311.5 282.5,319.5 292.5,319.5"/>
+	<text x="292.5" y="422.5" font-family="Times New Roman" font-size="20">timeout / reset</text>
+	<path stroke="black" stroke-width="1" fill="none" d="M 274.275,254.703 A 22.5,22.5 0 1 1 300.725,254.703"/>
+	<text x="246.5" y="205.5" font-family="Times New Roman" font-size="20">X / ignore</text>
+	<polygon fill="black" stroke-width="1" points="300.725,254.703 309.473,251.17 301.382,245.292"/>
+	<path stroke="black" stroke-width="1" fill="none" d="M 264.069,300.046 A 22.5,22.5 0 1 1 258.527,274.183"/>
+	<text x="132.5" y="305.5" font-family="Times New Roman" font-size="20">V / ignore</text>
+	<polygon fill="black" stroke-width="1" points="258.527,274.183 253.239,266.37 249.187,275.512"/>
+	<path stroke="black" stroke-width="1" fill="none" d="M 485.275,254.703 A 22.5,22.5 0 1 1 511.725,254.703"/>
+	<text x="457.5" y="205.5" font-family="Times New Roman" font-size="20">V / ignore</text>
+	<polygon fill="black" stroke-width="1" points="511.725,254.703 520.473,251.17 512.382,245.292"/>
+	<path stroke="black" stroke-width="1" fill="none" d="M 696.275,254.703 A 22.5,22.5 0 1 1 722.725,254.703"/>
+	<text x="668.5" y="205.5" font-family="Times New Roman" font-size="20">V / ignore</text>
+	<polygon fill="black" stroke-width="1" points="722.725,254.703 731.473,251.17 723.382,245.292"/>
+	<path stroke="black" stroke-width="1" fill="none" d="M 905.275,254.703 A 22.5,22.5 0 1 1 931.725,254.703"/>
+	<text x="877.5" y="205.5" font-family="Times New Roman" font-size="20">V / ignore</text>
+	<polygon fill="black" stroke-width="1" points="931.725,254.703 940.473,251.17 932.382,245.292"/>
+	<path stroke="black" stroke-width="1" fill="none" d="M 931.725,577.297 A 22.5,22.5 0 1 1 905.275,577.297"/>
+	<text x="877.5" y="639.5" font-family="Times New Roman" font-size="20">V / ignore</text>
+	<polygon fill="black" stroke-width="1" points="905.275,577.297 896.527,580.83 904.618,586.708"/>
+	<path stroke="black" stroke-width="1" fill="none" d="M 722.725,577.297 A 22.5,22.5 0 1 1 696.275,577.297"/>
+	<text x="668.5" y="639.5" font-family="Times New Roman" font-size="20">V / ignore</text>
+	<polygon fill="black" stroke-width="1" points="696.275,577.297 687.527,580.83 695.618,586.708"/>
+	<path stroke="black" stroke-width="1" fill="none" d="M 502.725,577.297 A 22.5,22.5 0 1 1 476.275,577.297"/>
+	<text x="436.5" y="639.5" font-family="Times New Roman" font-size="20">[0-9] / ignore</text>
+	<polygon fill="black" stroke-width="1" points="476.275,577.297 467.527,580.83 475.618,586.708"/>
+</svg>
