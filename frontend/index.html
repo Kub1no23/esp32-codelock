@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Device Fleet Map</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <span class="status-dot" id="status-dot"></span>
+            <h1>Fleet Control</h1>
+        </div>
+        <div class="meta">
+            <p id="stats-summary">Loading devices…</p>
+            <button id="refresh-btn" class="icon-btn" title="Refresh devices" aria-label="Refresh devices">↻</button>
+        </div>
+    </header>
+
+    <main id="map"></main>
+
+    <nav id="overlay" class="overlay hidden" aria-hidden="true">
+        <div class="overlay-header">
+            <div>
+                <p class="overlay-label">Location</p>
+                <h2 id="overlay-title">—</h2>
+            </div>
+            <button id="close-overlay" class="icon-btn" aria-label="Close overlay">✕</button>
+        </div>
+
+        <div class="overlay-subbar">
+            <p id="overlay-count">0 devices</p>
+        </div>
+
+        <div id="device-list" class="device-list"></div>
+    </nav>
+
+
+    <div id="modal-overlay" class="modal-overlay hidden" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true">
+            <header class="modal-header">
+                <div class="modal-title-row">
+                    <span id="modal-status-dot" class="status-dot" title="Checking status…"></span>
+                    <h3 id="modal-device-id" class="modal-device-id">—</h3>
+                    <span class="modal-sep">·</span>
+                    <p id="modal-device-location" class="modal-device-location">—</p>
+                </div>
+                <button id="close-modal" class="icon-btn" aria-label="Close modal">✕</button>
+            </header>
+
+            <section>
+                <h4 class="section-label">Direct Method</h4>
+                <div id="signal-slider" class="signal-slider">
+                    <button class="signal-option active" data-signal="1">Open Lock</button>
+                    <button class="signal-option" data-signal="2">Reboot Device</button>
+                </div>
+                <div class="signal-action-row">
+                    <p id="send-signal-btn" class="send-signal-link" role="button" tabindex="0">Send signal</p>
+                    <p id="signal-feedback" class="signal-feedback"></p>
+                </div>
+            </section>
+
+            <section class="console">
+                <header>
+                    <h4 class="section-label">Device Logs</h4>
+                    <button id="load-logs-btn" class="console-load" title="Load logs">⭳</button>
+                </header>
+                <div id="console-output" class="console-output">
+                    <div class="log-line log-muted">Click load button to fetch for logs…</div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>
