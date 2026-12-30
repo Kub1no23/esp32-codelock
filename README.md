@@ -14,6 +14,25 @@ The input logic on the lock is driven by a **Finite State Machine (FSM)**:
 
 ![FSM Diagram](docs/FSM.svg)
 
+The hardware components (ESP32, ILI9341 display chip, and XPT2046 touch controller chip) are wired according to the following pinout. Because the display module doesn't internally bridge the SPI lines (`MOSI`, `MISO`, `SCK`) between both chips, those wires have to be split directly from the ESP32:
+
+<div align="center">
+  
+  | ESP32 Pin | Connected To |
+  | :---: | :---: |
+  | `3V3` | `VCC`, `LED` |
+  | `GND` | `GND` |
+  | `GPIO_NUM_13` | XPT2046 `T_DIN`, ILI9341 `MOSI` |
+  | `GPIO_NUM_19` | XPT2046 `T_DO` |
+  | `GPIO_NUM_14` | XPT2046 `T_CLK`, ILI9341 `SCK` |
+  | `GPIO_NUM_15` | ILI9341 `CS` |
+  | `GPIO_NUM_2` | ILI9341 `DC` |
+  | `GPIO_NUM_4` | ILI9341 `RST` |
+  | `GPIO_NUM_5` | XPT2046 `T_CS` |
+  | `GPIO_NUM_18` | XPT2046 `T_IRQ` |
+  
+</div>
+
 ---
 
 ## Cloud Backend & Web Frontend
